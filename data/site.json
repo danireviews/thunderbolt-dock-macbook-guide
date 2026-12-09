@@ -1,0 +1,459 @@
+{
+  "brand": "PortMatrix",
+  "repoSlug": "thunderbolt-dock-macbook-guide",
+  "metaTitle": "Best Thunderbolt 4 & 5 Docks for MacBook Pro & Air (2027)",
+  "metaDescription": "Compare 4 verified Thunderbolt 4 and 5 docks for Apple Silicon MacBooks in 2027. Check 96W–140W charging, 2.5 GbE speed, dual 4K/6K displays, and port counts.",
+  "h1": "Best Thunderbolt 4 & 5 Docks for MacBook Pro & MacBook Air (2027)",
+  "lead": "Single-cable MacBook docking fails fast when a hub starves a 16-inch MacBook Pro of power, lacks native macOS dual-display support, or bottlenecks NAS transfers at 1 Gbps. We verified 2027 host charging wattage, 2.5 GbE networking, Thunderbolt 4 vs. 5 bandwidth, and port arrays across four Apple Silicon-ready docks.",
+  "verifiedBadge": "2027 Verified Apple Silicon Dock Specs",
+  "heroAlt": "Aluminum Thunderbolt 4 and 5 docking station connecting a MacBook Pro to dual desktop monitors over a single cable",
+  "heroCaption": "Verified host Power Delivery (96W–140W), native display bandwidth, and 2.5 GbE Ethernet separate workstation docks from basic USB-C hubs.",
+  "navCompareLabel": "CalDigit vs. Anker TB5",
+  "footerSummary": "PortMatrix publishes independent, spec-verified 2027 buying guides for Thunderbolt 4 and Thunderbolt 5 MacBook docking stations and workstation connectivity.",
+  "methodologyText": "PortMatrix verifies every 2027 MacBook docking station against official manufacturer power delivery specifications, Intel Thunderbolt 4 and Thunderbolt 5 certification tables, and Apple Silicon external display rules across M1, M2, M3, M4, and M5 MacBook Air and MacBook Pro lines. Our matcher applies deterministic constraints for sustained host wattage, Ethernet speed, native display ports, and bandwidth generation.",
+  "theme": {
+    "accent": "#1E3A5F",
+    "accentHover": "#172554",
+    "bg": "#F8FAFC",
+    "accentSoft": "#F1F5F9",
+    "surfaceTint": "#E9EFF5",
+    "footerBg": "#0F172A",
+    "displayFont": "'Space Grotesk', sans-serif",
+    "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+  },
+  "siblingLinks": [
+    {
+      "label": "Wireless Ergonomic Split Keyboards (2027)",
+      "url": "https://danireviews.github.io/ergonomic-split-keyboard-guide/"
+    },
+    {
+      "label": "LullTone: Non-Looping White Noise Machines",
+      "url": "https://danireviews.github.io/white-noise-baby-sleep-guide/"
+    },
+    {
+      "label": "Cordless Portable Tire Inflators (2027)",
+      "url": "https://danireviews.github.io/portable-tire-inflator-guide/"
+    },
+    {
+      "label": "DaniReviews 2027 Hardware Guide Hub",
+      "url": "https://danireviews.github.io/"
+    }
+  ],
+  "matcher": {
+    "kicker": "Interactive MacBook Port & Bandwidth Matcher",
+    "title": "Match a Thunderbolt dock to your MacBook setup",
+    "subtitle": "Set your charging wattage floor, Ethernet speed, monitor cable preferences, and Thunderbolt 5 display targets to filter 2027 docks.",
+    "controls": [
+      {
+        "id": "minWatts",
+        "type": "range",
+        "label": "Minimum host laptop charging wattage",
+        "help": "96W–98W covers MacBook Air and 14-inch MacBook Pro; choose 140W for full-speed 16-inch MacBook Pro PD 3.1 charging.",
+        "min": 90,
+        "max": 140,
+        "step": 2,
+        "unit": "W",
+        "default": 96
+      },
+      {
+        "id": "need25Gbe",
+        "type": "toggle",
+        "label": "Require 2.5 GbE multi-gigabit Ethernet",
+        "help": "Unlocks 2.5x faster wired transfers to multi-gigabit NAS drives and fiber routers over standard 1 GbE.",
+        "default": true
+      },
+      {
+        "id": "needNativeVideo",
+        "type": "toggle",
+        "label": "Need native HDMI/DisplayPort plugs without USB-C video adapters",
+        "help": "Filter for dual simultaneous native HDMI/DisplayPort sockets so two standard monitors plug straight into the dock.",
+        "default": false
+      },
+      {
+        "id": "needTb5",
+        "type": "toggle",
+        "label": "Require Thunderbolt 5 (dual 4K@144Hz / 8K future-proofing)",
+        "help": "Select for M4 Pro/Max and newer Thunderbolt 5 MacBook Pro systems running high-refresh dual 4K or 8K monitors.",
+        "default": false
+      }
+    ],
+    "rules": [
+      {
+        "type": "minMetric",
+        "control": "minWatts",
+        "metric": "hostWatts",
+        "hard": true,
+        "bonus": 8,
+        "penalty": 30,
+        "passMsg": "Supplies {actual}W sustained host charging (clears your {target}W power floor)",
+        "failMsg": "Caps at {actual}W host PD — short of your {target}W MacBook charging target"
+      },
+      {
+        "type": "requireBool",
+        "control": "need25Gbe",
+        "metric": "has25Gbe",
+        "hard": true,
+        "bonus": 10,
+        "penalty": 28,
+        "passMsg": "Includes 2.5 GbE Ethernet for multi-gigabit fiber and NAS workflows",
+        "failMsg": "Standard 1 GbE Ethernet only — lacks 2.5 GbE multi-gigabit networking"
+      },
+      {
+        "type": "requireBool",
+        "control": "needNativeVideo",
+        "metric": "hasNativeDualDisplay",
+        "hard": true,
+        "bonus": 12,
+        "penalty": 28,
+        "passMsg": "Dual native HDMI 2.0 + DisplayPort 1.2 jacks drive two screens with zero dongles",
+        "failMsg": "Only 1 native display socket (or TB-only) — a second HDMI/DP monitor needs a USB-C cable"
+      },
+      {
+        "type": "requireBool",
+        "control": "needTb5",
+        "metric": "isTb5",
+        "hard": true,
+        "bonus": 14,
+        "penalty": 32,
+        "passMsg": "Certified Thunderbolt 5 drives dual 4K@144Hz or dual 8K@60Hz on TB5 MacBooks",
+        "failMsg": "Thunderbolt 4 platform (40 Gbps) — limited to dual 4K@60Hz or dual 6K@60Hz"
+      }
+    ]
+  },
+  "products": [
+    {
+      "id": "caldigit-ts4",
+      "name": "CalDigit TS4",
+      "shortName": "CalDigit TS4",
+      "award": "Best Overall 18-Port MacBook Dock",
+      "summary": "The longtime benchmark Thunderbolt 4 workstation dock packs 18 total ports, 98W sustained host charging, 2.5 GbE Ethernet, and UHS-II SD/microSD 4.0 card readers into a fanless aluminum chassis. Drives dual 4K@60Hz or dual 6K displays on M-series Pro and Max MacBooks.",
+      "baseScore": 77,
+      "amazonQuery": "CalDigit TS4 Thunderbolt 4 dock 18 ports 98W",
+      "specs": [
+        { "label": "Standard / Ports", "value": "TB4 / USB4 · 18 ports" },
+        { "label": "Host Charging", "value": "98W sustained PD" },
+        { "label": "Ethernet", "value": "2.5 GbE multi-gig" },
+        { "label": "Display & Media", "value": "1× DP 1.4 + 2× TB4 + UHS-II" }
+      ],
+      "metrics": {
+        "hostWatts": 98,
+        "has25Gbe": true,
+        "hasNativeDualDisplay": false,
+        "isTb5": false
+      },
+      "pros": [
+        "Class-leading 18-port array includes 2.5 GbE, dedicated UHS-II SD and microSD 4.0 slots, and 98W PD",
+        "Proven Apple Silicon macOS sleep/wake stability across M1 through M5 MacBook Pro and Air hosts"
+      ],
+      "con": "Only one native DisplayPort 1.4 socket; a second non-USB-C monitor requires a USB-C display cable into a downstream TB4 port.",
+      "table": {
+        "standard": "Thunderbolt 4 / USB4",
+        "ports": "18 total ports (incl. UHS-II SD/microSD)",
+        "charging": "98W sustained host PD",
+        "ethernet": "2.5 GbE",
+        "displays": "Dual 4K@60Hz / 6K (1× DP 1.4 + 2× TB4)"
+      }
+    },
+    {
+      "id": "anker-prime-tb5",
+      "name": "Anker Prime Thunderbolt 5 Dock",
+      "shortName": "Anker Prime TB5",
+      "award": "Best Thunderbolt 5 & 140W Charging",
+      "summary": "Built for high-bandwidth Thunderbolt 5 MacBook Pro workstations with 14 ports, full-speed 140W PD 3.1 host charging for 16-inch MacBook Pros, and 2.5 GbE networking. Supports dual 8K@60Hz or dual 4K@144Hz monitors via muxed HDMI 2.1/DP 2.1 and two downstream TB5 ports.",
+      "baseScore": 76,
+      "amazonQuery": "Anker Prime Thunderbolt 5 dock 140W 14 port",
+      "specs": [
+        { "label": "Standard / Ports", "value": "Thunderbolt 5 · 14 ports" },
+        { "label": "Host Charging", "value": "140W PD 3.1" },
+        { "label": "Ethernet", "value": "2.5 GbE multi-gig" },
+        { "label": "Display Output", "value": "Dual 8K@60 / 4K@144Hz" }
+      ],
+      "metrics": {
+        "hostWatts": 140,
+        "has25Gbe": true,
+        "hasNativeDualDisplay": false,
+        "isTb5": true
+      },
+      "pros": [
+        "True 140W PD 3.1 host delivery charges 16-inch MacBook Pro systems at full speed without a separate MagSafe cord",
+        "Next-gen Thunderbolt 5 unlocks dual 4K@144Hz or dual 8K@60Hz alongside 2× downstream TB5 ports"
+      ],
+      "con": "Muxed HDMI 2.1/DisplayPort 2.1 video output shares one native video bay, so dual standard screens use one downstream TB5 port.",
+      "table": {
+        "standard": "Thunderbolt 5 (backwards TB4)",
+        "ports": "14 total ports",
+        "charging": "140W PD 3.1 host charging",
+        "ethernet": "2.5 GbE",
+        "displays": "Dual 8K@60 / 4K@144Hz (HDMI 2.1/DP 2.1 + 2× TB5)"
+      }
+    },
+    {
+      "id": "plugable-tbt4-udz",
+      "name": "Plugable TBT4-UDZ",
+      "shortName": "Plugable TBT4-UDZ",
+      "award": "Best Dongle-Free Dual HDMI/DP Dock",
+      "summary": "Solves cable-adapter clutter by pairing two native HDMI 2.0 and two native DisplayPort 1.2 jacks with 16 total ports, 98W certified host charging (100W max), and 2.5 GbE Ethernet. Drives dual 4K@60Hz natively on supported MacBooks and up to quad 4K on Windows hosts.",
+      "baseScore": 74,
+      "amazonQuery": "Plugable TBT4-UDZ Thunderbolt 4 dock dual HDMI DisplayPort",
+      "specs": [
+        { "label": "Standard / Ports", "value": "Thunderbolt 4 · 16 ports" },
+        { "label": "Host Charging", "value": "98W certified (100W max)" },
+        { "label": "Ethernet", "value": "2.5 GbE multi-gig" },
+        { "label": "Display Output", "value": "2× HDMI 2.0 + 2× DP 1.2" }
+      ],
+      "metrics": {
+        "hostWatts": 98,
+        "has25Gbe": true,
+        "hasNativeDualDisplay": true,
+        "isTb5": false
+      },
+      "pros": [
+        "Dual native HDMI 2.0 and DisplayPort 1.2 sockets plug directly into two standard monitors with zero USB-C dongles",
+        "Combines 16 ports, 2.5 GbE networking, and 98W certified PD for mixed macOS and Windows desks"
+      ],
+      "con": "Dedicates Thunderbolt lanes to built-in video ports rather than offering downstream Thunderbolt 4 expansion ports.",
+      "table": {
+        "standard": "Thunderbolt 4",
+        "ports": "16 total ports",
+        "charging": "98W certified PD (100W max)",
+        "ethernet": "2.5 GbE",
+        "displays": "2× HDMI 2.0 + 2× DP 1.2 (Dual 4K Mac / Quad Win)"
+      }
+    },
+    {
+      "id": "owc-thunderbolt-dock-11",
+      "name": "OWC Thunderbolt Dock (11-Port)",
+      "shortName": "OWC 11-Port Dock",
+      "award": "Best Compact 3× Downstream TB4 Hub",
+      "summary": "A compact brushed-aluminum Thunderbolt 4 dock centered around three downstream Thunderbolt 4 ports, 96W host charging, and Gigabit Ethernet. Ideal for clean desks using USB-C monitors, fast NVMe Thunderbolt SSDs, and Mac-native peripherals.",
+      "baseScore": 72,
+      "amazonQuery": "OWC Thunderbolt Dock 11 port 96W MacBook",
+      "specs": [
+        { "label": "Standard / Ports", "value": "Thunderbolt 4 · 11 ports" },
+        { "label": "Host Charging", "value": "96W host PD" },
+        { "label": "Ethernet", "value": "1 GbE Gigabit" },
+        { "label": "Display Output", "value": "Dual 4K@60Hz via 3× TB4" }
+      ],
+      "metrics": {
+        "hostWatts": 96,
+        "has25Gbe": false,
+        "hasNativeDualDisplay": false,
+        "isTb5": false
+      },
+      "pros": [
+        "Three downstream Thunderbolt 4 ports leave ample room for two USB-C displays plus an external NVMe SSD",
+        "Compact brushed aluminum footprint and reliable 96W host PD at a lower desk footprint than 18-port towers"
+      ],
+      "con": "Capped at standard 1 GbE Ethernet with zero built-in HDMI or DisplayPort sockets.",
+      "table": {
+        "standard": "Thunderbolt 4",
+        "ports": "11 total ports (3× downstream TB4)",
+        "charging": "96W host PD",
+        "ethernet": "1 GbE Gigabit",
+        "displays": "Dual 4K@60Hz via 3× TB4 ports"
+      }
+    }
+  ],
+  "tableTitle": "2027 MacBook Thunderbolt 4 & 5 Dock Spec Matrix",
+  "tableSubtitle": "Interface standard, total port count, sustained host PD wattage, Ethernet tier, and verified display topology.",
+  "tableColumns": [
+    { "key": "standard", "label": "Standard" },
+    { "key": "ports", "label": "Port Array" },
+    { "key": "charging", "label": "Host Charging" },
+    { "key": "ethernet", "label": "Ethernet" },
+    { "key": "displays", "label": "Display Topology" }
+  ],
+  "criteriaTitle": "Four Apple Silicon docking rules that save expensive returns",
+  "criteriaSubtitle": "How macOS MST limits, Thunderbolt 5 bandwidth, PD 3.1 wattage, and Ethernet speed affect real MacBook setups.",
+  "criteria": [
+    {
+      "title": "Why macOS ignores DisplayPort MST and requires Thunderbolt",
+      "body": "Unlike Windows laptops, macOS does not support DisplayPort Multi-Stream Transport (MST) over plain USB-C docks. Plugging two monitors into a non-Thunderbolt USB-C hub mirrors both screens instead of extending your desktop. Certified Thunderbolt 4 and Thunderbolt 5 docks transmit two independent DisplayPort tunnels so dual monitors extend cleanly over one cable."
+    },
+    {
+      "title": "96W–98W Thunderbolt 4 PD vs. 140W Thunderbolt 5 PD 3.1",
+      "body": "Thunderbolt 4 docks top out near 96W to 98W host charging—plenty for any MacBook Air and 14-inch MacBook Pro, and adequate for everyday 16-inch MacBook Pro work. Under sustained GPU rendering or heavy compile loads on a 16-inch Pro, stepping up to the 140W PD 3.1 Anker Prime Thunderbolt 5 Dock keeps battery levels pegged at 100 percent."
+    },
+    {
+      "title": "Downstream Thunderbolt ports vs. native HDMI/DisplayPort bays",
+      "body": "Decide how your desk is wired today. If you connect two standard HDMI or DisplayPort monitors without buying USB-C video cables, the Plugable TBT4-UDZ eliminates adapters completely. If you daisy-chain Thunderbolt NVMe scratch drives, Apple Studio Displays, or audio interfaces, prioritize downstream TB4/TB5 ports like the CalDigit TS4, Anker Prime TB5, or OWC 11-Port."
+    },
+    {
+      "title": "Checking MacBook Air M3/M4/M5 and MacBook Pro chip display caps",
+      "body": "A dock cannot override Apple Silicon display engine limits. Base M1 and M2 MacBooks support one external display natively, M3 MacBook Air supports dual displays with the lid closed, and M4/M5 MacBook Air plus M-series Pro and Max laptops run dual external monitors with the lid open."
+    }
+  ],
+  "faqTitle": "MacBook Thunderbolt 4 & 5 Dock FAQs (2027)",
+  "faqs": [
+    {
+      "q": "Will a Thunderbolt 4 or Thunderbolt 5 dock run two external monitors on a MacBook Air M4 or M5?",
+      "a": "Yes. Both M4 and M5 MacBook Air laptops natively support up to two external displays with the laptop lid open over a single certified Thunderbolt 4 or Thunderbolt 5 dock. Older M3 MacBook Air models also run dual displays via a Thunderbolt dock once the built-in lid is closed, while base M1/M2 Air units remain capped at one native external monitor."
+    },
+    {
+      "q": "Do Dell, HP, or Lenovo Thunderbolt 4 docks work cleanly with Apple Silicon MacBooks?",
+      "a": "Basic charging and single-monitor video usually work on corporate PC Thunderbolt 4 docks, yet many Dell, HP, and Lenovo docks rely on DisplayPort MST for multi-monitor video, proprietary power buttons, or Windows-only firmware updaters. Dedicated Mac-validated docks such as CalDigit TS4, Anker Prime TB5, Plugable TBT4-UDZ, and OWC avoid dual-monitor mirroring bugs and sleep disconnects."
+    },
+    {
+      "q": "Is a Thunderbolt 5 dock worth buying if I currently own a Thunderbolt 4 MacBook?",
+      "a": "A Thunderbolt 5 dock like the Anker Prime TB5 is fully backwards compatible with Thunderbolt 4 MacBooks and still delivers 140W PD 3.1 charging and 2.5 GbE Ethernet today. However, its dual 4K@144Hz and dual 8K@60Hz bandwidth modes only activate when paired with a Thunderbolt 5 host such as an M4 Pro, M4 Max, or newer MacBook Pro."
+    },
+    {
+      "q": "Does 98W charging damage or slow down a 16-inch MacBook Pro?",
+      "a": "No. A 96W to 98W dock like the CalDigit TS4 or Plugable TBT4-UDZ safely powers and charges a 16-inch MacBook Pro during web development, writing, and photo editing. You only notice slower top-ups or gradual battery dip during sustained heavy 3D rendering or multi-stream video exports, where 140W PD 3.1 on the Anker Prime TB5 maintains full charge."
+    },
+    {
+      "q": "Why should I look for 2.5 GbE Ethernet instead of standard Gigabit Ethernet?",
+      "a": "Many US fiber internet plans now exceed 1 Gbps and modern home NAS enclosures include 2.5 GbE ports. Upgrading from 1 GbE (~115 MB/s) to 2.5 GbE (~285 MB/s) cuts large photo library backups and 4K video proxy transfers by more than half with zero extra USB Ethernet dongles."
+    }
+  ],
+  "versus": {
+    "title": "CalDigit TS4 vs. Anker Prime Thunderbolt 5 Dock (2027)",
+    "subtitle": "18-port Thunderbolt 4 benchmark vs. 140W Thunderbolt 5 display bandwidth.",
+    "aName": "CalDigit TS4",
+    "aShort": "CalDigit TS4",
+    "aRole": "18-Port Thunderbolt 4 Benchmark",
+    "aBlurb": "Delivers 18 ports including UHS-II SD/microSD 4.0 readers, 98W sustained PD, 2.5 GbE Ethernet, and rock-solid macOS dual 4K/6K reliability.",
+    "aQuery": "CalDigit TS4 Thunderbolt 4 dock 18 ports 98W",
+    "bName": "Anker Prime Thunderbolt 5 Dock",
+    "bShort": "Anker Prime TB5",
+    "bRole": "140W Next-Gen Thunderbolt 5 Dock",
+    "bBlurb": "Steps up to Thunderbolt 5 bandwidth with 140W PD 3.1 host charging, 2.5 GbE networking, dual 4K@144Hz or dual 8K@60Hz output, and 14 ports.",
+    "bQuery": "Anker Prime Thunderbolt 5 dock 140W 14 port",
+    "dimensions": [
+      {
+        "label": "Total Port Count & Card Readers",
+        "edge": "CalDigit TS4",
+        "aValue": "18 ports + UHS-II SD/microSD 4.0",
+        "aScore": 98,
+        "bValue": "14 total ports",
+        "bScore": 84
+      },
+      {
+        "label": "Host Laptop Charging Power",
+        "edge": "Anker Prime TB5",
+        "aValue": "98W sustained PD",
+        "aScore": 82,
+        "bValue": "140W PD 3.1 full-speed",
+        "bScore": 98
+      },
+      {
+        "label": "High-Refresh & 8K Display Bandwidth",
+        "edge": "Anker Prime TB5",
+        "aValue": "TB4 · Dual 4K@60Hz or 6K@60Hz",
+        "aScore": 78,
+        "bValue": "TB5 · Dual 4K@144Hz or 8K@60Hz",
+        "bScore": 98
+      },
+      {
+        "label": "Wired Multi-Gigabit Ethernet",
+        "edge": "Tie",
+        "aValue": "2.5 GbE integrated",
+        "aScore": 92,
+        "bValue": "2.5 GbE integrated",
+        "bScore": 92
+      },
+      {
+        "label": "Native Video Port Flexibility",
+        "edge": "Anker Prime TB5",
+        "aValue": "1× DP 1.4 + 2× TB4 downstream",
+        "aScore": 82,
+        "bValue": "Muxed HDMI 2.1/DP 2.1 + 2× TB5",
+        "bScore": 90
+      },
+      {
+        "label": "Creator USB & Audio I/O Breadth",
+        "edge": "CalDigit TS4",
+        "aValue": "5× USB-A + 3× USB-C + front/rear audio",
+        "aScore": 96,
+        "bValue": "Streamlined 14-port workstation mix",
+        "bScore": 80
+      }
+    ],
+    "buyAIf": [
+      "You want maximum port density (18 total ports) including dedicated UHS-II SD and microSD 4.0 slots for camera cards.",
+      "You use a Thunderbolt 4 MacBook Air or MacBook Pro running dual 4K@60Hz or 6K displays with 98W PD.",
+      "You need multiple legacy USB-A peripherals plus separate front and rear 3.5 mm audio jacks."
+    ],
+    "buyBIf": [
+      "You run a 16-inch MacBook Pro and want true 140W PD 3.1 single-cable charging under full CPU/GPU load.",
+      "You own or plan to upgrade to a Thunderbolt 5 MacBook Pro driving dual 4K@144Hz or dual 8K@60Hz displays.",
+      "You want muxed HDMI 2.1/DisplayPort 2.1 convenience plus two downstream Thunderbolt 5 ports for ultra-fast SSD arrays."
+    ]
+  },
+  "accessoriesTitle": "Essential Thunderbolt Desk Cables & Mounting Gear",
+  "accessoriesSubtitle": "Avoid flickering displays and power drop-outs by pairing your dock with certified cables and clean desk routing.",
+  "accessories": [
+    {
+      "role": "Certified Host Link",
+      "name": "Certified 1-Meter Active Thunderbolt 5 (80Gbps/240W) Cable",
+      "reason": "Factory dock cords are often short (0.8m). A certified 1-meter Thunderbolt 5 cable preserves full 80/120 Gbps video bandwidth and up to 240W EPR charging cleanly.",
+      "amazonQuery": "certified Thunderbolt 5 cable 1m 80Gbps 240W",
+      "ctaLabel": "Check Thunderbolt 5 Cable on Amazon"
+    },
+    {
+      "role": "Second Monitor Link",
+      "name": "USB-C to DisplayPort 1.4 (8K60/4K144) Braided Cable",
+      "reason": "Connects a second DisplayPort monitor straight into a downstream TB4 or TB5 port on the CalDigit TS4, Anker Prime TB5, or OWC dock without bulky dongles.",
+      "amazonQuery": "USB-C to DisplayPort 1.4 braided cable 8K 60Hz 4K 144Hz",
+      "ctaLabel": "Check USB-C to DP Cable on Amazon"
+    },
+    {
+      "role": "Cable Management",
+      "name": "Under-Desk Aluminum Thunderbolt Dock Mounting Bracket",
+      "reason": "Lifts heavy dock housings and external 230W power bricks off your desktop while preserving airflow around passive aluminum cooling fins.",
+      "amazonQuery": "under desk aluminum mount bracket for Thunderbolt dock",
+      "ctaLabel": "Check Under-Desk Mount on Amazon"
+    }
+  ],
+  "buyingGuide": {
+    "h1": "How to Choose a Thunderbolt 4 or 5 Dock for MacBook in 2027",
+    "shortTitle": "2027 MacBook Dock Guide",
+    "metaDescription": "Technical 2027 guide to Thunderbolt 4 and 5 MacBook docks: Apple Silicon dual-display rules, 96W vs. 140W PD 3.1 charging, 2.5 GbE, and cable specs.",
+    "intro": "Apple Silicon MacBooks handle external displays, sleep power states, and high-speed Thunderbolt tunneling differently from Windows laptops. Use this 2027 engineering breakdown to confirm compatibility before investing in a single-cable desk dock.",
+    "sections": [
+      {
+        "heading": "1. Verify Your Exact Apple Silicon Display Ceiling",
+        "body": "Before comparing dock ports, confirm how many native external displays your MacBook chip drives over Thunderbolt. Docks pass through your MacBook's native DisplayPort streams rather than adding an extra GPU (unless they rely on software-compressed DisplayLink drivers).",
+        "bullets": [
+          "M4 and M5 MacBook Air models run two external displays at up to 6K@60Hz natively with the laptop lid open.",
+          "M3 MacBook Air supports two external monitors over Thunderbolt when operating in closed-clamshell mode.",
+          "M-series Pro and Max MacBook Pros drive two to four high-resolution displays, with TB5 chips unlocking dual 4K@144Hz or dual 8K@60Hz."
+        ]
+      },
+      {
+        "heading": "2. Choose Between Thunderbolt 4 (40 Gbps) and Thunderbolt 5 (80/120 Gbps)",
+        "body": "Thunderbolt 4 remains ideal for dual 4K@60Hz or dual 6K@60Hz desks paired with Gigabit or 2.5 GbE networking and NVMe SSDs. Thunderbolt 5 doubles bidirectional bandwidth to 80 Gbps and offers Bandwidth Boost up to 120 Gbps for display-heavy desks.",
+        "bullets": [
+          "Stick with Thunderbolt 4 (CalDigit TS4, Plugable TBT4-UDZ, OWC) if you run 60Hz 4K/5K/6K monitors and want maximum port value.",
+          "Step up to Thunderbolt 5 (Anker Prime TB5) for dual 4K@120Hz–144Hz gaming/pro displays, 8K panels, or 6,000+ MB/s external SSDs.",
+          "Thunderbolt 5 docks remain fully compatible with existing Thunderbolt 4 MacBooks as a future-proof desk investment."
+        ]
+      },
+      {
+        "heading": "3. Match Host Power Delivery (96W–98W vs. 140W PD 3.1)",
+        "body": "Sustained wattage—not peak adapter wattage—is what keeps your MacBook charged during long workdays while every USB port on the dock is populated.",
+        "bullets": [
+          "96W to 98W sustained PD covers MacBook Air and 14-inch MacBook Pro models at full operating load.",
+          "140W PD 3.1 on the Anker Prime TB5 matches Apple's high-wattage adapter for 16-inch MacBook Pro fast charging over USB-C.",
+          "Check downstream USB-C port charging output (typically 15W to 20W) if you also fast-charge a phone or tablet from the dock front."
+        ]
+      },
+      {
+        "heading": "4. Audit Your Display Connectors and Card Readers",
+        "body": "A missing native port can easily add $40 to $60 in adapter cables. Map every cable currently plugged into your MacBook before ordering.",
+        "bullets": [
+          "Choose Plugable TBT4-UDZ if you have two existing HDMI or DisplayPort monitors and want zero USB-C display adapters.",
+          "Choose CalDigit TS4 if photographers or video editors on your desk rely on fast UHS-II SD and microSD 4.0 readers.",
+          "Choose OWC 11-Port when three downstream Thunderbolt 4 ports matter more than extra USB-A or 2.5 GbE jacks."
+        ]
+      }
+    ],
+    "checklist": [
+      "Verify your MacBook chip's native external display limit (especially base M1/M2 vs. M3/M4/M5 and Pro/Max).",
+      "Confirm sustained host Power Delivery (96W–98W for Air/14-inch Pro, or 140W PD 3.1 for heavy 16-inch Pro loads).",
+      "Check whether your monitors use native HDMI/DisplayPort cables or USB-C/Thunderbolt inputs.",
+      "Confirm 2.5 GbE Ethernet support if your home router or NAS runs above 1 Gbps.",
+      "Use only certified Thunderbolt 4 or Thunderbolt 5 host cables (1 meter or shorter for passive links) to prevent display flicker."
+    ]
+  }
+}

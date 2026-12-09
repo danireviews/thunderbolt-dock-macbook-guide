@@ -1,0 +1,14 @@
+{
+  "name": "thunderbolt-dock-macbook-guide",
+  "version": "1.0.0",
+  "description": "PortMatrix 2027 zero-iframe static SEO guide and interactive spec matcher for MacBook Thunderbolt 4 and 5 docks.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "build": "node scripts/build.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
